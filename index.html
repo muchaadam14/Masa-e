@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masaże</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+</head>
+<body>
+    <div id="label">
+        <h2>Masaże</h2>
+        <button id="koszykBtn">
+            <span class="material-symbols-rounded">shopping_cart</span>
+        </button>
+    </div>
+
+    <section id="product-grid">
+        <div class="product">
+            <h4>Masaż stóp – głębokie odprężenie i lekkość każdego kroku</h4>
+            <h5>Zadbaj o swoje stopy, które każdego dnia dźwigają ciężar całego ciała. Ten relaksujący i regenerujący zabieg skutecznie niweluje uczucie ciężkich nóg, rozluźnia spięte mięśnie oraz poprawia krążenie.</h5>
+            <h4 class="time">Czas trwania: 20 minut</h4>
+            <div class="details">
+                <h4 class="cena">7 zł</h4>
+                <button class="add">Dodaj do koszyka</button>
+            </div>
+        </div>
+
+        <div class="product">   
+            <h4>Masaż relaksacyjny pleców – ulga dla spiętych mięśni</h4>
+            <h5>Delikatny, rozgrzewający masaż skupiony na okolicach karku, barków i kręgosłupa. Idealny po długiej pracy przy biurku lub w stresie.</h5>
+            <h4 class="time">Czas trwania: 20 minut</h4>
+            <div class="details">
+                <h4 class="cena">7 zł</h4>
+                <button class="add">Dodaj do koszyka</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="koszyk">
+        <div class="koszyk-naglowek">
+            <h3>Twój koszyk</h3>
+            <button class="zamknij-koszyk">✕</button>
+        </div>
+        <div class="koszyk-lista"></div>
+        <div class="koszyk-suma">Razem: 0 zł</div>
+
+        <form class="koszyk-form">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="Imie_klienta" placeholder="Twoje imię" required>
+            <input type="hidden" name="Zamowienie" class="ukryte-zamowienie">
+            <button type="submit" class="zamow-btn">Rezerwuj</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

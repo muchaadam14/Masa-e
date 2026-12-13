@@ -1,0 +1,207 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(195, 209, 221);
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#product-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.product {
+    background-color: rgb(152, 166, 179);
+    border: 1px solid rgb(123, 132, 141);
+    border-radius: 10px;
+    width: 100%;
+    padding: 10px;
+}
+
+.cena {
+    min-width: 60px;
+}
+
+.add {
+    width: 100%;
+    background-color: rgb(123, 132, 141);
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    height: auto;
+}
+
+.details {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+}
+
+#label {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 17px 20px;
+}
+
+#koszykBtn {
+    height: 50px;
+    width: 50px;
+    border-radius: 100px;
+    border: none;
+    background-color: rgb(123, 132, 141);
+    transition: all 0.3s ease;
+}
+
+#koszykBtn.dodano {
+    background-color: rgb(67, 139, 133);
+}
+
+/* Animacja i kolor przycisku po kliknięciu */
+.add {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add.dodano {
+    background-color: rgb(93, 138, 114);
+    color: white;
+    transform: scale(0.97);
+}
+
+/* Panel koszyka - ukryty domyślnie poza prawą krawędzią ekranu */
+.koszyk {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 85%;
+    max-width: 380px;
+    height: 100vh;
+    background-color: rgb(180, 195, 209);
+    border-left: 1px solid rgb(123, 132, 141);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.25);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+/* Klasa dodawana przez JS po kliknięciu ikony wózka */
+.koszyk.otwarty {
+    transform: translateX(0);
+}
+
+/* Górny pasek wewnątrz koszyka */
+.koszyk-naglowek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgb(123, 132, 141);
+    padding-bottom: 12px;
+}
+
+.koszyk-naglowek h3 {
+    margin: 0;
+}
+
+.zamknij-koszyk {
+    background-color: rgb(152, 166, 179);
+    border: 1px solid rgb(123, 132, 141);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Lista dodanych masaży (przewijana, gdy będzie ich dużo) */
+.koszyk-lista {
+    flex: 1;
+    overflow-y: auto;
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Pojedynczy wiersz z produktem w koszyku */
+.koszyk-pozycja {
+    background-color: rgb(152, 166, 179);
+    border: 1px solid rgb(123, 132, 141);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.koszyk-pozycja span:nth-child(2) {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+/* Przycisk usuwania "✕" przy produkcie */
+.usun {
+    background-color: rgb(185, 110, 110);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Podsumowanie na samym dole koszyka */
+.koszyk-suma {
+    border-top: 1px solid rgb(123, 132, 141);
+    padding-top: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+/* Przycisk zamówienia na samym dole koszyka */
+.zamow-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background-color: rgb(93, 138, 114);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.zamow-btn:active {
+    transform: scale(0.97);
+}
+
+.koszyk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.koszyk-form input {
+    padding: 10px 12px;
+    border: 1px solid rgb(123, 132, 141);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.85);
+}
