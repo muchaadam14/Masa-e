@@ -1,5 +1,12 @@
 'use strict';
 
+function wibruj(wzor) {
+    if (navigator.vibrate) {
+        navigator.vibrate(wzor);
+    }
+}
+
+
 const koszykBtn = document.getElementById("koszykBtn");
 const koszykPanel = document.querySelector(".koszyk");
 const koszykLista = document.querySelector(".koszyk-lista");
@@ -10,20 +17,20 @@ const addBtn = document.querySelectorAll(".add");
 let koszyk = [];
 
 koszykBtn.addEventListener("click", () => {
-    navigator.vibrate(7);
+    wibruj(7);
     koszykPanel.classList.toggle("otwarty");
 });
 
 if (zamknijBtn) {
     zamknijBtn.addEventListener("click", () => {
-        navigator.vibrate(7);
+        wibruj(7);
         koszykPanel.classList.remove("otwarty");
     });
 }
 
 addBtn.forEach((btn) => {
     btn.addEventListener("click", () => {
-        navigator.vibrate([4, 30, 25, 30, 100]);
+        wibruj([4, 30, 25, 30, 100]);
 
         btn.classList.add("dodano");
         btn.textContent = "Dodano do koszyka";
@@ -64,7 +71,7 @@ function odswiezKoszyk() {
 
     document.querySelectorAll(".usun").forEach((usunBtn) => {
         usunBtn.addEventListener("click", (e) => {
-            navigator.vibrate(10);
+            wibruj(10);
             const idx = e.target.getAttribute("data-index");
             koszyk.splice(idx, 1);
             odswiezKoszyk();
@@ -78,7 +85,7 @@ const koszykForm = document.querySelector(".koszyk-form");
 koszykForm.addEventListener("submit", (e) => {
     if (koszyk.length === 0) {
         e.preventDefault(); // Blokuje wysyłkę TYLKO wtedy, gdy koszyk jest pusty
-        navigator.vibrate([15, 40, 15, 40, 15]);
+        wibruj([15, 40, 15, 40, 15]);
         zamowBtn.textContent = "Koszyk jest pusty!";
         setTimeout(() => {
             zamowBtn.textContent = "Rezerwuj";
@@ -91,6 +98,6 @@ koszykForm.addEventListener("submit", (e) => {
     const sumaTekst = document.querySelector(".koszyk-suma").textContent;
     document.querySelector(".ukryte-zamowienie").value = `${listaTekst} | ${sumaTekst}`;
 
-    navigator.vibrate([10, 40, 15, 40, 40]);
+    wibruj([10, 40, 15, 40, 40]);
     zamowBtn.textContent = "Wysyłanie...";
 });

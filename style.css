@@ -82,7 +82,7 @@ body {
     right: 0;
     width: 85%;
     max-width: 380px;
-    height: 100vh;
+    height: 100dvh;
     background-color: rgb(180, 195, 209);
     border-left: 1px solid rgb(123, 132, 141);
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.25);
@@ -205,3 +205,5 @@ body {
     font-size: 14px;
     background-color: rgba(255, 255, 255, 0.85);
 }
+
+button { color: inherit; -webkit-appearance: none; appearance: none; }
