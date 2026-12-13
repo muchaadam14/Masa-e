@@ -101,3 +101,7 @@ koszykForm.addEventListener("submit", (e) => {
     wibruj([10, 40, 15, 40, 40]);
     zamowBtn.textContent = "Wysyłanie...";
 });
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+}
