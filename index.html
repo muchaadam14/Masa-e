@@ -45,12 +45,15 @@
         <div class="koszyk-lista"></div>
         <div class="koszyk-suma">Razem: 0 zł</div>
 
-        <form class="koszyk-form">
-            <input type="hidden" name="_captcha" value="false">
+        <form class="koszyk-form" action="https://formsubmit.co/mucha.adam14@gmail.com" method="POST">
             <input type="text" name="Imie_klienta" placeholder="Twoje imię" required>
             <input type="hidden" name="Zamowienie" class="ukryte-zamowienie">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://muchaadam14.github.io/Masa-e/">
             <button type="submit" class="zamow-btn">Rezerwuj</button>
         </form>
+
+
     </section>
 
     <script src="script.js"></script>

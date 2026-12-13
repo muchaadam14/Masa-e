@@ -76,9 +76,8 @@ const zamowBtn = document.querySelector(".zamow-btn");
 const koszykForm = document.querySelector(".koszyk-form");
 
 koszykForm.addEventListener("submit", (e) => {
-    e.preventDefault(); // Blokuje przeładowanie strony
-
     if (koszyk.length === 0) {
+        e.preventDefault(); // Blokuje wysyłkę TYLKO wtedy, gdy koszyk jest pusty
         navigator.vibrate([15, 40, 15, 40, 15]);
         zamowBtn.textContent = "Koszyk jest pusty!";
         setTimeout(() => {
@@ -87,40 +86,11 @@ koszykForm.addEventListener("submit", (e) => {
         return;
     }
 
-    // Zamiana koszyka na czytelny tekst do e-maila
-    const listaTekst = koszyk.map(p => `${p.nazwa} ${p.time} (${p.cena} zł)`).join(", ");
+    // Pakujemy zawartość koszyka do ukrytego pola tuż przed wysyłką
+    const listaTekst = koszyk.map(p => `${p.nazwa} (${p.cena} zł)`).join(", ");
     const sumaTekst = document.querySelector(".koszyk-suma").textContent;
     document.querySelector(".ukryte-zamowienie").value = `${listaTekst} | ${sumaTekst}`;
 
+    navigator.vibrate([10, 40, 15, 40, 40]);
     zamowBtn.textContent = "Wysyłanie...";
-
-    const daneFormularza = new FormData(koszykForm);
-
-    fetch("https://formsubmit.co/ajax/mucha.adam14@gmail.com", {
-        method: "POST",
-        headers: {
-            "Accept": "application/json"
-        },
-        body: daneFormularza
-    })
-    .then(response => response.json())
-    .then(data => {
-        navigator.vibrate([10, 40, 15, 40, 40]);
-        zamowBtn.textContent = "Zarezerwowano";
-        koszyk = [];
-        odswiezKoszyk();
-        koszykForm.reset();
-
-        setTimeout(() => {
-            zamowBtn.textContent = "Rezerwuj";
-            koszykPanel.classList.remove("otwarty");
-        }, 1500);
-    })
-    .catch(error => {
-        navigator.vibrate([30, 50, 30]);
-        zamowBtn.textContent = "Błąd wysyłki!";
-        setTimeout(() => {
-            zamowBtn.textContent = "Rezerwuj";
-        }, 1500);
-    });
 });
